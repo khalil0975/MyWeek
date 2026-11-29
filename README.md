@@ -1,24 +1,37 @@
 # MyWeek
 
-Een eenvoudige, responsive weekplanner in het Nederlands.
+Een responsive weekplanner in het Nederlands. Werkt met React en Vite en is klaar voor GitHub Pages.
 
-## Starten
-1. Installeer Node.js (LTS).
-2. Pak deze map uit.
-3. Open een terminal in de map `MyWeek`.
-4. Voer `npm install` uit.
-5. Voer `npm run dev` uit en open de lokale link die Vite toont.
-
-## Productiebouw testen
-Voer `npm run build` uit. Als dit lukt, staat de gebouwde app in `dist/`.
-
-## Wat werkt
+## Functies
 - Weekoverzicht van maandag tot zondag
+- Vorige/volgende week en knop Vandaag
 - Momenten toevoegen en verwijderen
-- School, werk en persoonlijke afspraken
-- Uren aanpassen in Planning
-- Licht/donker thema
+- Categorieën: School, Werk en Persoonlijk
+- Begin- en einduur plus optionele notitie
+- Licht en donker thema
 - Automatisch lokaal bewaren in de browser
 
-## Belangrijk
-Gegevens worden lokaal op dit apparaat opgeslagen. Cloudsync en automatische Belgische schoolvakanties zijn nog niet aangesloten.
+## Uploaden naar GitHub
+1. Download en pak `MyWeek-GitHub-Pages.zip` uit.
+2. Open je GitHub-repository.
+3. Upload **de inhoud** van de map `MyWeek` naar de hoofdmap van je repository. De map `src` en de map `.github` moeten mee.
+4. Commit de wijzigingen naar de branch `main`.
+5. Open in GitHub je repository: **Settings → Pages**.
+6. Kies bij Build and deployment voor **GitHub Actions**.
+7. Ga naar **Actions** en wacht tot de workflow **Deploy MyWeek to GitHub Pages** groen is.
+8. Open de website via **Settings → Pages**.
+
+## Lokaal testen (optioneel)
+Vereist Node.js 20 of hoger:
+```bash
+npm install
+npm run dev
+```
+Voor een productiebuild:
+```bash
+npm run build
+npm run preview
+```
+
+## Opslag
+Afspraken en thema worden lokaal in de browser opgeslagen. Ze worden niet automatisch gesynchroniseerd tussen verschillende apparaten of browsers.
