@@ -1,20 +1,24 @@
 # MyWeek
 
-Een minimalistische weekplanner gebouwd met React, TypeScript en Vite.
+Een eenvoudige, responsive weekplanner in het Nederlands.
 
 ## Starten
 1. Installeer Node.js (LTS).
-2. Open deze map in je terminal.
-3. Voer `npm install` uit.
-4. Voer `npm run dev` uit en open de lokale link.
+2. Pak deze map uit.
+3. Open een terminal in de map `MyWeek`.
+4. Voer `npm install` uit.
+5. Voer `npm run dev` uit en open de lokale link die Vite toont.
 
-## Inbegrepen
-- Weekoverzicht met vaste wekelijkse afspraken
-- Afspraken toevoegen en verwijderen
+## Productiebouw testen
+Voer `npm run build` uit. Als dit lukt, staat de gebouwde app in `dist/`.
+
+## Wat werkt
+- Weekoverzicht van maandag tot zondag
+- Momenten toevoegen en verwijderen
 - School, werk en persoonlijke afspraken
+- Uren aanpassen in Planning
 - Licht/donker thema
-- Bewaren in de browser via localStorage
-- Responsive ontwerp voor mobiel en desktop
-- MW-logo als SVG (`public/mw-logo.svg`)
+- Automatisch lokaal bewaren in de browser
 
-Opmerking: afspraken worden momenteel lokaal op dit apparaat bewaard. Cloud-synchronisatie en automatische Belgische schoolvakanties zijn nog niet aangesloten.
+## Belangrijk
+Gegevens worden lokaal op dit apparaat opgeslagen. Cloudsync en automatische Belgische schoolvakanties zijn nog niet aangesloten.
