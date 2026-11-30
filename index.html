@@ -11,16 +11,22 @@
 <div id="events"></div>
 <nav><button class="active">▦<small>Week</small></button><button>☑<small>Taken</small></button><button>▤<small>School</small></button><button>⚙<small>Instellingen</small></button></nav>
 </main>
-<dialog id="dlg"><form id="form"><div class="dialoghead"><h2>Nieuwe activiteit</h2><button type="button" id="close">×</button></div>
-<label>Naam<input id="title" required maxlength="70" placeholder="Bijv. Engels studeren"></label>
+<dialog id="dlg"><form id="form"><div class="dialoghead"><h2 id="dialog-title">Nieuwe activiteit</h2><button type="button" id="close">×</button></div>
+<label>Naam<input id="title" required maxlength="70" placeholder="Bijv. Wakker worden"></label>
 <div class="time-section">
   <span class="field-title">Tijdstip</span>
+  <div class="time-mode">
+    <label class="mode-option"><input type="radio" name="time-mode" value="single" checked> Eén uur</label>
+    <label class="mode-option"><input type="radio" name="time-mode" value="range"> Begin- en einduur</label>
+  </div>
   <div class="time-range">
-    <label>Begint om<div class="digital-time"><select id="start-hour" aria-label="Startuur"></select><span>:</span><select id="start-minute" aria-label="Startminuut"></select></div></label>
-    <span class="time-dash">–</span>
-    <label>Eindigt om<div class="digital-time"><select id="end-hour" aria-label="Einduur"></select><span>:</span><select id="end-minute" aria-label="Eindminuut"></select></div></label>
+    <label id="start-label">Uur<div class="digital-time"><select id="start-hour" aria-label="Uur"></select><span>:</span><select id="start-minute" aria-label="Minuten"></select></div></label>
+    <span class="time-dash" id="time-dash">–</span>
+    <label id="end-label">Eindigt om<div class="digital-time"><select id="end-hour" aria-label="Einduur"></select><span>:</span><select id="end-minute" aria-label="Eindminuten"></select></div></label>
   </div>
 </div>
-<label>Categorie<select id="category"><option>School</option><option>Werk</option><option>Examen</option><option>Persoonlijk</option></select></label>
-<label>Extra informatie<input id="detail" maxlength="100" placeholder="Optioneel"></label><button class="save">Activiteit opslaan</button><p class="note">Afspraken worden op dit toestel bewaard.</p></form></dialog>
+<label>Categorie (zelf invullen)<input id="category" maxlength="35" placeholder="Bijv. School, sport, vrije tijd"></label>
+<label>Extra informatie<input id="detail" maxlength="100" placeholder="Optioneel"></label>
+<div class="dialog-actions"><button type="button" class="delete-event" id="delete-event" hidden>Verwijderen</button><button class="save" id="save-button">Activiteit opslaan</button></div>
+<p class="note">Afspraken worden op dit toestel bewaard.</p></form></dialog>
 <script src="./app.js"></script></body></html>

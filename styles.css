@@ -19,3 +19,20 @@ dialog{margin:auto auto 0;width:min(100%,620px);max-width:none;border:1px solid 
 .digital-time span{font-size:20px;font-weight:800;color:#8fbaff}
 .time-dash{color:var(--muted);padding-bottom:17px;font-size:18px}
 @media(max-width:360px){.time-range{gap:4px}.digital-time{gap:1px;padding:6px 2px}.digital-time select{font-size:17px}}
+
+/* Keuze tussen één uur en een tijdsblok */
+.time-mode{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.mode-option{display:flex;align-items:center;gap:6px;margin:0;padding:9px 11px;border:1px solid #35465d;border-radius:10px;background:var(--panel);font-size:11px}
+.mode-option input{width:auto;margin:0;accent-color:var(--blue)}
+.time-range{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px}
+.time-range label{margin:0;min-width:0}
+.time-range label[hidden],.time-dash[hidden]{display:none}
+.time-range:has(#end-label[hidden]){grid-template-columns:1fr}
+.time-range:has(#end-label[hidden]) #start-label{max-width:50%}
+.event-actions{display:flex;gap:8px;margin-top:12px}
+.event-actions button,.delete-event{border:1px solid #52647e;border-radius:8px;padding:7px 10px;background:#1a293d;color:#dce8f8;font-size:11px}
+.event-actions .remove-button,.delete-event{border-color:#794c58;color:#ffc3cc}
+.dialog-actions{display:flex;gap:9px;align-items:center;margin-top:14px}
+.dialog-actions .save{margin:0;flex:1}
+.delete-event{padding:12px 14px}
+.cardtop .cat:empty{display:none}
