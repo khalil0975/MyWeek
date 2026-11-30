@@ -20,16 +20,23 @@ button{cursor:pointer}
 /* Compacte tijdlijnkaarten: activiteit en beschrijving blijven centraal. */
 .event{display:grid;grid-template-columns:62px minmax(0,1fr);gap:9px;margin-bottom:9px;align-items:stretch}
 .time{white-space:pre-line;color:#d2deef;font-size:12px;font-weight:750;line-height:1.45;padding:13px 0 0;text-align:right;font-variant-numeric:tabular-nums}
-.event-card{background:linear-gradient(145deg,#294d82,#233f69);border:1px solid #42618b;border-radius:13px;padding:11px 12px;min-width:0;box-shadow:0 2px 8px #00000012}
+.event-card{background:linear-gradient(145deg,#294d82,#233f69);border:1px solid #42618b;border-radius:13px;padding:11px 12px;min-width:0;box-shadow:0 2px 8px #00000012;transition:opacity .15s ease}
+/* Activiteiten van eerdere dagen blijven zichtbaar, maar worden automatisch doorgestreept. */
+.past-event .event-card{background:linear-gradient(145deg,#25354b,#202d40);border-color:#3a4a60;box-shadow:none}
+.past-event .event-title{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#c3cede;color:#b9c5d5}
+.past-event .category{opacity:.72}
+.past-event .detail{color:#aab8ca}
+.past-event .time{color:#8493a8}
+.past-label{display:inline-flex;align-self:flex-start;font-size:8px;letter-spacing:.55px;font-weight:800;color:#c4cfdd;background:#ffffff12;border:1px solid #ffffff20;border-radius:20px;padding:3px 7px}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;min-width:0}
 .event-main{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;flex:1}
 .event-title{font-size:14px;line-height:1.35;font-weight:800;overflow-wrap:anywhere}
 .category{display:inline-flex;max-width:100%;font-size:10px;line-height:1.3;color:#e5edf8;background:#ffffff1a;border:1px solid #ffffff20;border-radius:20px;padding:3px 8px;overflow-wrap:anywhere}
 .detail{font-size:12px;line-height:1.45;color:#f0f5fc;margin:9px 0 0;padding-top:8px;border-top:1px solid #ffffff24;overflow-wrap:anywhere}
 .event-actions{display:flex;gap:5px;flex-shrink:0;margin:-2px -2px 0 0}
-.icon-action{width:29px;height:29px;display:grid;place-items:center;padding:0;border-radius:8px;border:1px solid #ffffff38;background:#142b49a8;color:#eaf2ff}
-.icon-action svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.icon-action:active{transform:scale(.92)}.icon-action.delete-small{color:#ffd9df;border-color:#e7a0aa55;background:#512d3a80}
+.icon-action{width:27px;height:27px;display:grid;place-items:center;padding:0;border-radius:7px;border:1px solid #ffffff55;background:#142b49;color:#f4f7ff;flex:0 0 27px}
+.icon-action svg{display:block;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-action:active{transform:scale(.92)}.icon-action:focus-visible{outline:2px solid #a9caff;outline-offset:2px}.icon-action.delete-small{color:#ffd9df;border-color:#e7a0aa55;background:#512d3a80}
 .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(660px,100%);background:#172337;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:11px 4px calc(11px + env(safe-area-inset-bottom));z-index:2}
 .bottom-nav span{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:18px}.bottom-nav small{font-size:10px}.bottom-nav .active{color:#80b1ff}
 dialog{width:min(440px,calc(100% - 28px));max-height:90vh;overflow:auto;border:1px solid #3b4b62;border-radius:18px;background:#182438;color:white;padding:20px}

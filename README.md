@@ -13,6 +13,7 @@
 - Vrije categorieën zelf typen.
 - Een volledig lege planning bij de eerste start.
 - Elke activiteit afzonderlijk bewerken of verwijderen.
+- Activiteiten van eerdere dagen worden automatisch doorgestreept en blijven bewaard.
 - Planning lokaal bewaren op dit toestel.
 
 De planning wordt op dit toestel in de browser bewaard en synchroniseert niet automatisch met andere toestellen.

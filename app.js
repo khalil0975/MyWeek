@@ -45,7 +45,8 @@
       $('empty-add').addEventListener('click',openNew); return;
     }
     list.forEach(event => {
-      const row=document.createElement('article'); row.className='event';
+      const isPast = event.date < iso(new Date());
+      const row=document.createElement('article'); row.className='event' + (isPast ? ' past-event' : '');
       const time=document.createElement('div'); time.className='time';
       const start=event.start||event.time||'09:00'; time.textContent=event.mode==='range'&&event.end ? `${start}\n– ${event.end}` : start;
       const card=document.createElement('div'); card.className='event-card';
@@ -54,6 +55,7 @@
       const title=document.createElement('strong'); title.className='event-title'; title.textContent=event.title;
       const category=document.createElement('span'); category.className='category'; category.textContent=event.category||'Geen categorie';
       textBlock.append(title,category);
+      if(isPast) { const pastLabel=document.createElement('span'); pastLabel.className='past-label'; pastLabel.textContent='VOORBIJE DAG'; textBlock.append(pastLabel); }
       const actions=document.createElement('div'); actions.className='event-actions';
       const edit=document.createElement('button'); edit.type='button'; edit.className='icon-action edit'; edit.setAttribute('aria-label','Activiteit bewerken'); edit.title='Bewerken';
       edit.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';
