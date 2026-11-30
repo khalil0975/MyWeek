@@ -1,20 +1,18 @@
-# MYWEEK zonder Expo
+# MYWEEK
 
-Dit is een mobiele webapp (PWA). Je hebt geen Expo of computer nodig.
+## Uploaden naar GitHub Pages
+1. Open je GitHub-repository `MyWeek`.
+2. Verwijder of overschrijf de oude bestanden in de hoofdmap.
+3. Upload **alle 7 bestanden** uit deze map naar de hoofdmap (niet in een extra map).
+4. Commit de wijzigingen naar `main`.
+5. Wacht tot GitHub Pages klaar is en open de site opnieuw.
+6. Als je nog de oude versie ziet: sluit de geïnstalleerde app volledig en open de website in Chrome opnieuw.
 
-## Publiceren via GitHub Pages
-1. Upload alle bestanden uit deze map naar de hoofdmap van je GitHub-repository.
-2. Open de repository op GitHub → Settings → Pages.
-3. Bij Build and deployment kies je **Deploy from a branch**.
-4. Kies branch **main** en map **/(root)** en druk Save.
-5. Wacht tot GitHub Pages je website-adres toont.
-6. Open dat adres in Chrome op Android → menu ⋮ → **App installeren** of **Toevoegen aan startscherm**.
+## Functies
+- Een uur of begin- en einduur kiezen met digitale uur- en minutenvelden.
+- Vrije categorieën zelf typen.
+- Een volledig lege planning bij de eerste start.
+- Elke activiteit afzonderlijk bewerken of verwijderen.
+- Planning lokaal bewaren op dit toestel.
 
-## Functies in deze eerste versie
-- Weekoverzicht met vorige/volgende week en knop Vandaag.
-- Dagen selecteren.
-- Afspraken toevoegen met uur, categorie en extra info.
-- Categorieën School, Werk, Examen en Persoonlijk.
-- Afspraken lokaal bewaren in de browser van dit toestel.
-
-Let op: dit is een installeerbare webapp, geen native APK. De gegevens worden nog niet gesynchroniseerd tussen toestellen. De tabs Taken, School en Instellingen worden later uitgewerkt.
+De planning wordt op dit toestel in de browser bewaard en synchroniseert niet automatisch met andere toestellen.

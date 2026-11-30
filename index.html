@@ -1,32 +1,49 @@
 <!doctype html>
-<html lang="nl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><meta name="description" content="MYWEEK planner">
-<title>MYWEEK</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./styles.css">
-</head><body><main class="app">
-<header><div><div class="brand">MYWEEK<span>.</span></div><p>Jouw planning, helemaal op één plek.</p></div><b class="avatar">M</b></header>
-<section class="heading"><div><h1>Mijn week</h1><p id="range"></p></div><div class="controls"><button id="prev">‹</button><button id="today">Vandaag</button><button id="next">›</button></div></section>
-<div id="days" class="days"></div>
-<section class="dayhead"><div><h2 id="date-title"></h2><p id="count"></p></div><button id="add" class="add">＋</button></section>
-<div id="events"></div>
-<nav><button class="active">▦<small>Week</small></button><button>☑<small>Taken</small></button><button>▤<small>School</small></button><button>⚙<small>Instellingen</small></button></nav>
-</main>
-<dialog id="dlg"><form id="form"><div class="dialoghead"><h2 id="dialog-title">Nieuwe activiteit</h2><button type="button" id="close">×</button></div>
-<label>Naam<input id="title" required maxlength="70" placeholder="Bijv. Wakker worden"></label>
-<div class="time-section">
-  <span class="field-title">Tijdstip</span>
-  <div class="time-mode">
-    <label class="mode-option"><input type="radio" name="time-mode" value="single" checked> Eén uur</label>
-    <label class="mode-option"><input type="radio" name="time-mode" value="range"> Begin- en einduur</label>
-  </div>
-  <div class="time-range">
-    <label id="start-label">Uur<div class="digital-time"><select id="start-hour" aria-label="Uur"></select><span>:</span><select id="start-minute" aria-label="Minuten"></select></div></label>
-    <span class="time-dash" id="time-dash">–</span>
-    <label id="end-label">Eindigt om<div class="digital-time"><select id="end-hour" aria-label="Einduur"></select><span>:</span><select id="end-minute" aria-label="Eindminuten"></select></div></label>
-  </div>
-</div>
-<label>Categorie (zelf invullen)<input id="category" maxlength="35" placeholder="Bijv. School, sport, vrije tijd"></label>
-<label>Extra informatie<input id="detail" maxlength="100" placeholder="Optioneel"></label>
-<div class="dialog-actions"><button type="button" class="delete-event" id="delete-event" hidden>Verwijderen</button><button class="save" id="save-button">Activiteit opslaan</button></div>
-<p class="note">Afspraken worden op dit toestel bewaard.</p></form></dialog>
-<script src="./app.js"></script></body></html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="MYWEEK weekplanner">
+  <title>MYWEEK</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div><div class="brand">MYWEEK<span>.</span></div><p>Jouw planning, helemaal op één plek.</p></div>
+      <div class="avatar" aria-hidden="true">M</div>
+    </header>
+    <section class="heading">
+      <div><h1>Mijn week</h1><p id="range" class="muted"></p></div>
+      <div class="week-controls"><button id="prev" aria-label="Vorige week">‹</button><button id="today">Vandaag</button><button id="next" aria-label="Volgende week">›</button></div>
+    </section>
+    <div id="days" class="days" aria-label="Dagen van de week"></div>
+    <section class="day-heading">
+      <div><h2 id="date-title"></h2><p id="count" class="muted"></p></div>
+      <button id="add" class="add" aria-label="Activiteit toevoegen">＋</button>
+    </section>
+    <section id="events" aria-live="polite"></section>
+    <nav class="bottom-nav" aria-label="Navigatie"><span class="active">▦<small>Week</small></span><span>☑<small>Taken</small></span><span>▤<small>School</small></span><span>⚙<small>Instellingen</small></span></nav>
+  </main>
+
+  <dialog id="dlg">
+    <form id="form">
+      <div class="dialog-head"><h2 id="dialog-title">Nieuwe activiteit</h2><button type="button" id="close" class="close" aria-label="Sluiten">×</button></div>
+      <label>Naam<input id="title" required maxlength="70" placeholder="Bijv. Wakker worden"></label>
+      <fieldset><legend>Tijdstip</legend>
+        <div class="mode-options"><label class="radio-label"><input type="radio" name="time-mode" value="single" checked> Eén uur</label><label class="radio-label"><input type="radio" name="time-mode" value="range"> Begin- en einduur</label></div>
+        <div class="time-grid"><label id="start-label">Uur<select id="start-hour"></select></label><label class="time-colon" aria-hidden="true">:</label><label class="minute-label">Minuten<select id="start-minute"></select></label></div>
+        <div id="end-time-wrap" class="time-grid hidden"><label>Eindigt om<select id="end-hour"></select></label><label class="time-colon" aria-hidden="true">:</label><label class="minute-label">Minuten<select id="end-minute"></select></label></div>
+      </fieldset>
+      <label>Categorie (zelf invullen)<input id="category" maxlength="35" placeholder="Bijv. School, sport, vrije tijd"></label>
+      <label>Extra informatie<input id="detail" maxlength="120" placeholder="Optioneel"></label>
+      <div class="form-actions"><button type="button" id="delete-current" class="delete hidden">Activiteit verwijderen</button><button type="submit" class="save">Activiteit opslaan</button></div>
+      <p class="note">Je planning wordt op dit toestel bewaard.</p>
+    </form>
+  </dialog>
+  <script src="./app.js?v=4"></script>
+</body>
+</html>
