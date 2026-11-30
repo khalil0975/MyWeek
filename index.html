@@ -1,15 +1,26 @@
 <!doctype html>
-<html lang="nl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f2eb" />
-    <meta name="description" content="MyWeek — jouw overzichtelijke weekplanner." />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <title>MyWeek — Weekplanner</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="./src/main.tsx"></script>
-  </body>
-</html>
+<html lang="nl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="MYWEEK planner">
+<title>MYWEEK</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./styles.css">
+</head><body><main class="app">
+<header><div><div class="brand">MYWEEK<span>.</span></div><p>Jouw planning, helemaal op één plek.</p></div><b class="avatar">M</b></header>
+<section class="heading"><div><h1>Mijn week</h1><p id="range"></p></div><div class="controls"><button id="prev">‹</button><button id="today">Vandaag</button><button id="next">›</button></div></section>
+<div id="days" class="days"></div>
+<section class="dayhead"><div><h2 id="date-title"></h2><p id="count"></p></div><button id="add" class="add">＋</button></section>
+<div id="events"></div>
+<nav><button class="active">▦<small>Week</small></button><button>☑<small>Taken</small></button><button>▤<small>School</small></button><button>⚙<small>Instellingen</small></button></nav>
+</main>
+<dialog id="dlg"><form id="form"><div class="dialoghead"><h2>Nieuwe activiteit</h2><button type="button" id="close">×</button></div>
+<label>Naam<input id="title" required maxlength="70" placeholder="Bijv. Engels studeren"></label>
+<div class="time-section">
+  <span class="field-title">Tijdstip</span>
+  <div class="time-range">
+    <label>Begint om<div class="digital-time"><select id="start-hour" aria-label="Startuur"></select><span>:</span><select id="start-minute" aria-label="Startminuut"></select></div></label>
+    <span class="time-dash">–</span>
+    <label>Eindigt om<div class="digital-time"><select id="end-hour" aria-label="Einduur"></select><span>:</span><select id="end-minute" aria-label="Eindminuut"></select></div></label>
+  </div>
+</div>
+<label>Categorie<select id="category"><option>School</option><option>Werk</option><option>Examen</option><option>Persoonlijk</option></select></label>
+<label>Extra informatie<input id="detail" maxlength="100" placeholder="Optioneel"></label><button class="save">Activiteit opslaan</button><p class="note">Afspraken worden op dit toestel bewaard.</p></form></dialog>
+<script src="./app.js"></script></body></html>
