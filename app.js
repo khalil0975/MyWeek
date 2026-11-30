@@ -50,14 +50,20 @@
       const start=event.start||event.time||'09:00'; time.textContent=event.mode==='range'&&event.end ? `${start}\n– ${event.end}` : start;
       const card=document.createElement('div'); card.className='event-card';
       const top=document.createElement('div'); top.className='card-top';
-      const title=document.createElement('strong'); title.textContent=event.title;
+      const textBlock=document.createElement('div'); textBlock.className='event-main';
+      const title=document.createElement('strong'); title.className='event-title'; title.textContent=event.title;
       const category=document.createElement('span'); category.className='category'; category.textContent=event.category||'Geen categorie';
-      top.append(title,category);
-      const detail=document.createElement('p'); detail.className='detail'; detail.textContent=event.detail||'';
+      textBlock.append(title,category);
       const actions=document.createElement('div'); actions.className='event-actions';
-      const edit=document.createElement('button'); edit.type='button'; edit.className='edit'; edit.textContent='Bewerken'; edit.addEventListener('click',()=>openEdit(event.id));
-      const del=document.createElement('button'); del.type='button'; del.className='delete-small'; del.textContent='Verwijderen'; del.addEventListener('click',()=>deleteEvent(event.id));
-      actions.append(edit,del); card.append(top); if(event.detail) card.append(detail); card.append(actions); row.append(time,card); $('events').append(row);
+      const edit=document.createElement('button'); edit.type='button'; edit.className='icon-action edit'; edit.setAttribute('aria-label','Activiteit bewerken'); edit.title='Bewerken';
+      edit.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';
+      edit.addEventListener('click',()=>openEdit(event.id));
+      const del=document.createElement('button'); del.type='button'; del.className='icon-action delete-small'; del.setAttribute('aria-label','Activiteit verwijderen'); del.title='Verwijderen';
+      del.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>';
+      del.addEventListener('click',()=>deleteEvent(event.id));
+      actions.append(edit,del); top.append(textBlock,actions); card.append(top);
+      if(event.detail) { const detail=document.createElement('p'); detail.className='detail'; detail.textContent=event.detail; card.append(detail); }
+      row.append(time,card); $('events').append(row);
     });
   }
   function openNew() {
