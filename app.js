@@ -45,8 +45,7 @@
       $('empty-add').addEventListener('click',openNew); return;
     }
     list.forEach(event => {
-      const isPast = event.date < iso(new Date());
-      const row=document.createElement('article'); row.className='event' + (isPast ? ' past-event' : '');
+      const row=document.createElement('article'); row.className='event' + (event.completed ? ' completed-event' : '');
       const time=document.createElement('div'); time.className='time';
       const start=event.start||event.time||'09:00'; time.textContent=event.mode==='range'&&event.end ? `${start}\n– ${event.end}` : start;
       const card=document.createElement('div'); card.className='event-card';
@@ -55,15 +54,17 @@
       const title=document.createElement('strong'); title.className='event-title'; title.textContent=event.title;
       const category=document.createElement('span'); category.className='category'; category.textContent=event.category||'Geen categorie';
       textBlock.append(title,category);
-      if(isPast) { const pastLabel=document.createElement('span'); pastLabel.className='past-label'; pastLabel.textContent='VOORBIJE DAG'; textBlock.append(pastLabel); }
       const actions=document.createElement('div'); actions.className='event-actions';
+      const done=document.createElement('button'); done.type='button'; done.className='complete-toggle'; done.setAttribute('aria-label',event.completed?'Markeer als niet afgerond':'Markeer als afgerond'); done.setAttribute('aria-pressed',String(!!event.completed)); done.title=event.completed?'Ongedaan maken':'Afronden';
+      done.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
+      done.addEventListener('click',()=>toggleCompleted(event.id, row, done));
       const edit=document.createElement('button'); edit.type='button'; edit.className='icon-action edit'; edit.setAttribute('aria-label','Activiteit bewerken'); edit.title='Bewerken';
       edit.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';
       edit.addEventListener('click',()=>openEdit(event.id));
       const del=document.createElement('button'); del.type='button'; del.className='icon-action delete-small'; del.setAttribute('aria-label','Activiteit verwijderen'); del.title='Verwijderen';
       del.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>';
       del.addEventListener('click',()=>deleteEvent(event.id));
-      actions.append(edit,del); top.append(textBlock,actions); card.append(top);
+      actions.append(done,edit,del); top.append(textBlock,actions); card.append(top);
       if(event.detail) { const detail=document.createElement('p'); detail.className='detail'; detail.textContent=event.detail; card.append(detail); }
       row.append(time,card); $('events').append(row);
     });
@@ -80,6 +81,16 @@
     document.querySelector(`input[name="time-mode"][value="${e.mode==='range'?'range':'single'}"]`).checked=true;
     setTime('start',e.start||e.time||'09:00'); setTime('end',e.end||'10:00'); $('delete-current').classList.remove('hidden'); updateTimeMode(); $('dlg').showModal();
   }
+  function toggleCompleted(id, row, button) {
+    const item=events.find(x=>x.id===id); if(!item) return;
+    item.completed=!item.completed; save();
+    row.classList.toggle('completed-event',item.completed);
+    button.setAttribute('aria-pressed',String(item.completed));
+    button.setAttribute('aria-label',item.completed?'Markeer als niet afgerond':'Markeer als afgerond');
+    button.title=item.completed?'Ongedaan maken':'Afronden';
+    button.classList.remove('just-toggled'); void button.offsetWidth; button.classList.add('just-toggled');
+    const title=row.querySelector('.event-title'); if(title) title.classList.toggle('crossed',item.completed);
+  }
   function deleteEvent(id) {
     if(!confirm('Wil je deze activiteit verwijderen?')) return;
     events=events.filter(e=>e.id!==id); save(); $('dlg').close(); render();
@@ -88,7 +99,8 @@
     e.preventDefault();
     const mode=currentMode(), start=timeValue('start'), end=mode==='range'?timeValue('end'):'';
     if(mode==='range' && end<=start) { alert('Het einduur moet later zijn dan het beginuur.'); return; }
-    const item={id:editingId||`${Date.now()}-${Math.random().toString(16).slice(2)}`,date:iso(selected),title:$('title').value.trim(),mode,start,end,category:$('category').value.trim(),detail:$('detail').value.trim()};
+    const previous=editingId?events.find(x=>x.id===editingId):null;
+    const item={id:editingId||`${Date.now()}-${Math.random().toString(16).slice(2)}`,date:iso(selected),title:$('title').value.trim(),mode,start,end,category:$('category').value.trim(),detail:$('detail').value.trim(),completed:previous?.completed===true};
     if(editingId) events=events.map(x=>x.id===editingId?item:x); else events.push(item);
     save(); $('dlg').close(); render();
   });
