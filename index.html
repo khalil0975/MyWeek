@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="MYWEEK weekplanner">
+  <meta name="description" content="MYWEEK week- en examenplanner">
   <title>MYWEEK</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body>
   <main class="app">
@@ -16,17 +16,36 @@
       <div><div class="brand">MYWEEK<span>.</span></div><p>Jouw planning, helemaal op één plek.</p></div>
       <div class="avatar" aria-hidden="true">M</div>
     </header>
-    <section class="heading">
-      <div><h1>Mijn week</h1><p id="range" class="muted"></p></div>
-      <div class="week-controls"><button id="prev" aria-label="Vorige week">‹</button><button id="today">Vandaag</button><button id="next" aria-label="Volgende week">›</button></div>
+
+    <section id="week-view">
+      <section class="heading">
+        <div><h1>Mijn week</h1><p id="range" class="muted"></p></div>
+        <div class="week-controls"><button id="prev" aria-label="Vorige week">‹</button><button id="today">Vandaag</button><button id="next" aria-label="Volgende week">›</button></div>
+      </section>
+      <div id="days" class="days" aria-label="Dagen van de week"></div>
+      <section class="day-heading">
+        <div><h2 id="date-title"></h2><p id="count" class="muted"></p></div>
+        <button id="add" class="add" aria-label="Activiteit toevoegen">＋</button>
+      </section>
+      <section id="events" aria-live="polite"></section>
     </section>
-    <div id="days" class="days" aria-label="Dagen van de week"></div>
-    <section class="day-heading">
-      <div><h2 id="date-title"></h2><p id="count" class="muted"></p></div>
-      <button id="add" class="add" aria-label="Activiteit toevoegen">＋</button>
+
+    <section id="exam-view" class="hidden">
+      <section class="heading">
+        <div><h1>Examenplanner</h1><p class="muted">Plan zelf wat je elke dag leert.</p></div>
+      </section>
+      <div id="exam-days" class="days" aria-label="Dagen voor je examenplanning"></div>
+      <section class="day-heading">
+        <div><h2 id="exam-date-title"></h2><p id="exam-count" class="muted"></p></div>
+        <button id="exam-add" class="add" aria-label="Vak toevoegen">＋</button>
+      </section>
+      <section id="exam-items" aria-live="polite"></section>
     </section>
-    <section id="events" aria-live="polite"></section>
-    <nav class="bottom-nav" aria-label="Navigatie"><span class="active">▦<small>Week</small></span><span>☑<small>Taken</small></span><span>▤<small>School</small></span><span>⚙<small>Instellingen</small></span></nav>
+
+    <nav class="bottom-nav" aria-label="Navigatie">
+      <button class="nav-item active" data-view="week-view"><span aria-hidden="true">▦</span><small>Week</small></button>
+      <button class="nav-item" data-view="exam-view"><span aria-hidden="true">▤</span><small>Examenplanner</small></button>
+    </nav>
   </main>
 
   <dialog id="dlg">
@@ -44,6 +63,16 @@
       <p class="note">Je planning wordt op dit toestel bewaard.</p>
     </form>
   </dialog>
-  <script src="./app.js?v=7"></script>
+
+  <dialog id="exam-dlg">
+    <form id="exam-form">
+      <div class="dialog-head"><h2 id="exam-dialog-title">Vak toevoegen</h2><button type="button" id="exam-close" class="close" aria-label="Sluiten">×</button></div>
+      <label>Vak<input id="subject" required maxlength="60" placeholder="Bijv. Wiskunde"></label>
+      <label>Welke leerstof moet je leren?<textarea id="material" rows="5" maxlength="1000" placeholder="Bijv. Hoofdstuk 3, pagina 45–60, oefeningen..."></textarea></label>
+      <div class="form-actions"><button type="button" id="exam-delete" class="delete hidden">Verwijderen</button><button type="submit" class="save">Opslaan</button></div>
+      <p class="note">Je examenplanning wordt op dit toestel bewaard.</p>
+    </form>
+  </dialog>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>
