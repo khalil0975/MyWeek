@@ -8,13 +8,14 @@ const monday=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const fmt=d=>d.toLocaleDateString('nl-BE',{day:'numeric',month:'long'});
 let selected=new Date();selected.setHours(0,0,0,0);
-let weekStart=monday(selected), examSelected=new Date(selected);
-let events=[], exams=[];
+let weekStart=monday(selected);
+let events=[];
 try{const x=JSON.parse(localStorage.getItem(EVENT_KEY)||'[]');if(Array.isArray(x))events=x}catch(_){}
-try{const x=JSON.parse(localStorage.getItem(EXAM_KEY)||'[]');if(Array.isArray(x))exams=x}catch(_){}
+
 let editingId=null,examEditingId=null;
 const saveEvents=()=>localStorage.setItem(EVENT_KEY,JSON.stringify(events));
-const saveExams=()=>localStorage.setItem(EXAM_KEY,JSON.stringify(exams));
+// Eenmalige migratie: bestaande examenplanner-items blijven zichtbaar in Week.
+try{if(!localStorage.getItem('myweek-exams-migrated-v15')){const old=JSON.parse(localStorage.getItem(EXAM_KEY)||'[]');if(Array.isArray(old)){old.forEach(x=>{if(!events.some(e=>e.id===x.id)){events.push({id:x.id||`exam-${Date.now()}-${Math.random()}`,date:x.date,title:x.subject||'Examenstudie',mode:'single',start:'09:00',end:'',category:'Examen',detail:x.material||'',important:!!x.important,color:x.color||'',completed:!!x.completed})}});saveEvents()}localStorage.setItem('myweek-exams-migrated-v15','1')}}catch(_){}
 const safeColor=v=>/^#[0-9a-fA-F]{6}$/.test(v||'')?v:'';
 function fillTimes(){
  ['start-hour','end-hour'].forEach(id=>{$(id).innerHTML=Array.from({length:24},(_,h)=>`<option value="${pad(h)}">${pad(h)}</option>`).join('')});
@@ -57,27 +58,5 @@ $('prev').onclick=()=>{weekStart=addDays(weekStart,-7);selected=new Date(weekSta
 $('next').onclick=()=>{weekStart=addDays(weekStart,7);selected=new Date(weekStart);renderWeek()};
 $('today').onclick=()=>{selected=new Date();selected.setHours(0,0,0,0);weekStart=monday(selected);renderWeek()};
 
-function renderExams(){
- const start=monday(examSelected);$('exam-days').innerHTML='';
- for(let i=0;i<7;i++){const d=addDays(start,i),b=document.createElement('button');b.type='button';b.className='day'+(iso(d)===iso(examSelected)?' selected':'');b.innerHTML=`<strong>${names[i]}</strong><span>${d.getDate()}</span>${exams.some(x=>x.date===iso(d))?'<i class="dot"></i>':''}`;b.onclick=()=>{examSelected=d;renderExams()};$('exam-days').append(b)}
- const dayExams=exams.filter(x=>x.date===iso(examSelected)).sort((a,b)=>Number(!!b.important)-Number(!!a.important));$('exam-date-title').textContent=`${names[(examSelected.getDay()+6)%7]} ${fmt(examSelected)}`;$('exam-count').textContent=`${dayExams.length} ${dayExams.length===1?'vak':'vakken'} gepland`;$('exam-items').innerHTML='';
- if(!dayExams.length){$('exam-items').innerHTML='<div class="empty"><b>Nog geen leerstof gepland</b><p>Voeg een vak toe en schrijf erbij wat je die dag wilt leren.</p><button type="button" id="exam-empty-add">＋ Vak toevoegen</button></div>';$('exam-empty-add').onclick=openExamNew;return}
- dayExams.forEach(item=>{const card=document.createElement('article');card.className='exam-card'+(item.completed?' exam-completed':'')+(item.important?' exam-important':'');if(safeColor(item.color))card.style.setProperty('--item-color',safeColor(item.color));
- const head=document.createElement('div');head.className='exam-card-head';const subject=document.createElement('strong');subject.textContent=item.subject;const subjectWrap=document.createElement('div');subjectWrap.className='exam-subject-wrap';subjectWrap.append(subject);if(item.important){const flag=document.createElement('span');flag.className='priority-label';flag.textContent='★ Belangrijk';subjectWrap.append(flag)}const actions=document.createElement('div');actions.className='event-actions';
- const done=document.createElement('button');done.type='button';done.className='complete-toggle';done.setAttribute('aria-pressed',String(!!item.completed));done.title=item.completed?'Opnieuw openzetten':'Afvinken';done.innerHTML='<svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>';done.onclick=()=>{item.completed=!item.completed;saveExams();renderExams()};
- const edit=document.createElement('button');edit.type='button';edit.className='icon-action';edit.title='Bewerken';edit.textContent='✎';edit.onclick=()=>openExamEdit(item.id);
- const del=document.createElement('button');del.type='button';del.className='icon-action delete-small';del.title='Verwijderen';del.textContent='⌫';del.onclick=()=>deleteExam(item.id);
- actions.append(done,edit,del);head.append(subjectWrap,actions);card.append(head);
- if(item.material){const mat=document.createElement('p');mat.className='exam-material';mat.textContent=item.material;card.append(mat)}
- $('exam-items').append(card);
- });
-}
-function openExamNew(){examEditingId=null;$('exam-form').reset();$('exam-dialog-title').textContent='Vak toevoegen';$('exam-delete').classList.add('hidden');$('exam-important').checked=false;$('exam-color').value='#4388f5';$('exam-dlg').showModal()}
-function openExamEdit(id){const item=exams.find(x=>x.id===id);if(!item)return;examEditingId=id;$('exam-form').reset();$('exam-dialog-title').textContent='Vak bewerken';$('subject').value=item.subject;$('material').value=item.material||'';$('exam-important').checked=item.important===true;$('exam-color').value=safeColor(item.color)||'#4388f5';$('exam-delete').classList.remove('hidden');$('exam-dlg').showModal()}
-function deleteExam(id){if(!confirm('Wil je dit vak verwijderen?'))return;exams=exams.filter(x=>x.id!==id);saveExams();$('exam-dlg').close();renderExams()}
-$('exam-form').addEventListener('submit',ev=>{ev.preventDefault();const old=exams.find(x=>x.id===examEditingId);const item={id:examEditingId||`${Date.now()}-${Math.random()}`,date:iso(examSelected),subject:$('subject').value.trim(),material:$('material').value.trim(),important:$('exam-important').checked,color:$('exam-color').value,completed:old?.completed===true};exams=examEditingId?exams.map(x=>x.id===examEditingId?item:x):[...exams,item];saveExams();$('exam-dlg').close();renderExams()});
-$('exam-add').onclick=openExamNew;$('exam-close').onclick=()=>$('exam-dlg').close();$('exam-delete').onclick=()=>{if(examEditingId)deleteExam(examEditingId)};
-document.querySelectorAll('.nav-item').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x===btn));$('week-view').classList.toggle('hidden',btn.dataset.view!=='week-view');$('exam-view').classList.toggle('hidden',btn.dataset.view!=='exam-view');});
-document.querySelectorAll('.nav-item').forEach(btn=>{const active=btn.dataset.view==='week-view';btn.classList.toggle('active',active);});$('week-view').classList.remove('hidden');$('week-view').setAttribute('aria-hidden','false');$('exam-view').classList.add('hidden');$('exam-view').setAttribute('aria-hidden','true');
-fillTimes();setTime('start','09:00');setTime('end','10:00');updateMode();renderWeek();renderExams();
+fillTimes();setTime('start','09:00');setTime('end','10:00');updateMode();renderWeek();
 })();

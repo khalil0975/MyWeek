@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="MYWEEK week- en examenplanner">
+  <meta name="description" content="MYWEEK weekplanner">
   <title>MYWEEK</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=14">
+  <link rel="stylesheet" href="./styles.css?v=15">
 </head>
 <body>
   <main class="app">
@@ -30,21 +30,8 @@
       <section id="events" aria-live="polite"></section>
     </section>
 
-    <section id="exam-view" class="hidden" aria-hidden="true">
-      <section class="heading">
-        <div><h1>Examenplanner</h1><p class="muted">Plan zelf wat je elke dag leert.</p></div>
-      </section>
-      <div id="exam-days" class="days" aria-label="Dagen voor je examenplanning"></div>
-      <section class="day-heading">
-        <div><h2 id="exam-date-title"></h2><p id="exam-count" class="muted"></p></div>
-        <button id="exam-add" class="add" aria-label="Vak toevoegen">＋</button>
-      </section>
-      <section id="exam-items" aria-live="polite"></section>
-    </section>
-
     <nav class="bottom-nav" aria-label="Navigatie">
-      <button class="nav-item active" data-view="week-view"><span aria-hidden="true">▦</span><small>Week</small></button>
-      <button class="nav-item exam-nav" data-view="exam-view"><span aria-hidden="true">▤</span><small>Examenplanner</small></button>
+      <span class="nav-item active"><span aria-hidden="true">▦</span><small>Week</small></span>
     </nav>
   </main>
 
@@ -65,18 +52,6 @@
       <p class="note">Je planning wordt op dit toestel bewaard.</p>
     </form>
   </dialog>
-
-  <dialog id="exam-dlg">
-    <form id="exam-form">
-      <div class="dialog-head"><h2 id="exam-dialog-title">Vak toevoegen</h2><button type="button" id="exam-close" class="close" aria-label="Sluiten">×</button></div>
-      <label>Vak<input id="subject" required maxlength="60" placeholder="Bijv. Wiskunde"></label>
-      <label>Welke leerstof moet je leren?<textarea id="material" rows="5" maxlength="1000" placeholder="Bijv. Hoofdstuk 3, pagina 45–60, oefeningen..."></textarea></label>
-      <label class="importance-option"><input id="exam-important" type="checkbox"><span><strong>Belangrijk</strong><small>Geef dit vak extra aandacht</small></span></label>
-      <label class="color-option">Kleur <small>Kies een kleur voor dit vak (optioneel)</small><input id="exam-color" type="color" value="#4388f5"></label>
-      <div class="form-actions"><button type="button" id="exam-delete" class="delete hidden">Verwijderen</button><button type="submit" class="save">Opslaan</button></div>
-      <p class="note">Je examenplanning wordt op dit toestel bewaard.</p>
-    </form>
-  </dialog>
-  <script src="./app.js?v=14"></script>
+  <script src="./app.js?v=15"></script>
 </body>
 </html>

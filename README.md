@@ -1,12 +1,9 @@
-# MYWEEK — definitieve update
+# MYWEEK – Week-only versie
 
-Upload ALLE 7 bestanden uit deze ZIP rechtstreeks naar de hoofdmap van je GitHub-repository `MyWeek` (niet de map zelf). Kies bij GitHub voor overschrijven/vervangen en commit naar `main`.
+- De aparte categorie Examenplanner is verwijderd.
+- Je kunt examenstudie gewoon als activiteit in Week toevoegen (bijv. categorie Examen).
+- Bestaande examenplanner-items worden bij de eerste start eenmalig overgezet naar Week; de oude opslag blijft als reserve bestaan.
+- Bij elke activiteit kun je een eigen kleur kiezen en Belangrijk aanvinken. De volledige kaart krijgt dan een bijpassende kleur; Belangrijk krijgt een gouden accent.
+- Extra informatie ondersteunt meerdere regels.
 
-Deze versie doet expliciet het volgende:
-- Opstarten op Week, niet op Examenplanner.
-- Extra informatie ondersteunt meerdere regels en toont nieuwe regels onder elkaar.
-- Een gekozen activiteitkleur krijgt een duidelijke, dikke gekleurde rand en achtergrond.
-- Belangrijk krijgt een duidelijke gouden rand en label. Kleur en Belangrijk kunnen tegelijk aanstaan.
-- De cache is verhoogd naar v14 zodat de oude versie vervangen wordt.
-
-Na upload: open de site in Chrome, vernieuw de pagina. Als de geïnstalleerde app nog oud blijft, sluit ze volledig en open de website in Chrome opnieuw. Wis geen browsergegevens: je planning wordt lokaal bewaard.
+Upload alle bestanden uit deze map rechtstreeks naar de hoofdmap van je GitHub Pages-repository en overschrijf de oude bestanden. Wis geen browsergegevens, want daarin staat je planning.
