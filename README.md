@@ -1,13 +1,13 @@
-# MYWEEK — prioriteitenupdate
+# MYWEEK — persoonlijke kleuren en prioriteiten
 
 ## Uploaden naar GitHub Pages
-Upload en overschrijf deze 6 bestanden in de hoofdmap van je repository: `index.html`, `styles.css`, `app.js`, `manifest.webmanifest`, `icon.svg` en `sw.js`. Commit de wijzigingen naar `main`.
+Upload alle bestanden uit deze map rechtstreeks naar de hoofdmap van je repository en overschrijf de oude versies. Commit naar `main`.
 
-## Wat is aangepast
-- De melding “EXAMENS VOLGENDE WEEK”, de begeleidende tekst en de tag “BELANGRIJK” zijn volledig verwijderd.
-- Bij het toevoegen of bewerken van een weekactiviteit kun je zelf **Belangrijk** aan- of uitzetten.
-- Belangrijke activiteiten krijgen een subtiele gouden markering en het label “★ Belangrijk”; de normale tijdsvolgorde blijft behouden.
-- Ook bij examenvakken kun je aangeven of ze belangrijk zijn. Belangrijke examenvakken verschijnen bovenaan de dag.
-- De bestaande week- en examenplanner blijven behouden.
+## Nieuw
+- Bij het toevoegen én bewerken van een weekactiviteit kun je **Belangrijk** aan- of uitzetten.
+- Je kunt per weekactiviteit zelf een kleur kiezen met de kleurkiezer.
+- Hetzelfde kan per vak in de examenplanner: belangrijk maken en een eigen kleur kiezen.
+- De kleur verschijnt als subtiele gekleurde rand en achtergrondaccent op de kaart.
+- Geen automatische melding of vooraf ingestelde belangrijke taken.
 
-Bestaande gegevens blijven lokaal op dit toestel bewaard.
+Bestaande week- en examengegevens blijven lokaal op dit toestel bewaard.

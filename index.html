@@ -8,7 +8,7 @@
   <title>MYWEEK</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=11">
+  <link rel="stylesheet" href="./styles.css?v=12">
 </head>
 <body>
   <main class="app">
@@ -60,6 +60,7 @@
       <label>Categorie (zelf invullen)<input id="category" maxlength="35" placeholder="Bijv. School, sport, vrije tijd"></label>
       <label>Extra informatie<input id="detail" maxlength="120" placeholder="Optioneel"></label>
       <label class="importance-option"><input id="important" type="checkbox"><span><strong>Belangrijk</strong><small>Geef deze activiteit extra aandacht</small></span></label>
+      <label class="color-option">Kleur <small>Kies een kleur voor deze activiteit (optioneel)</small><input id="event-color" type="color" value="#4388f5"></label>
       <div class="form-actions"><button type="button" id="delete-current" class="delete hidden">Activiteit verwijderen</button><button type="submit" class="save">Activiteit opslaan</button></div>
       <p class="note">Je planning wordt op dit toestel bewaard.</p>
     </form>
@@ -71,10 +72,11 @@
       <label>Vak<input id="subject" required maxlength="60" placeholder="Bijv. Wiskunde"></label>
       <label>Welke leerstof moet je leren?<textarea id="material" rows="5" maxlength="1000" placeholder="Bijv. Hoofdstuk 3, pagina 45–60, oefeningen..."></textarea></label>
       <label class="importance-option"><input id="exam-important" type="checkbox"><span><strong>Belangrijk</strong><small>Geef dit vak extra aandacht</small></span></label>
+      <label class="color-option">Kleur <small>Kies een kleur voor dit vak (optioneel)</small><input id="exam-color" type="color" value="#4388f5"></label>
       <div class="form-actions"><button type="button" id="exam-delete" class="delete hidden">Verwijderen</button><button type="submit" class="save">Opslaan</button></div>
       <p class="note">Je examenplanning wordt op dit toestel bewaard.</p>
     </form>
   </dialog>
-  <script src="./app.js?v=11"></script>
+  <script src="./app.js?v=12"></script>
 </body>
 </html>
