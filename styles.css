@@ -39,3 +39,9 @@ dialog{width:min(460px,calc(100% - 28px));max-height:90vh;overflow:auto;border:1
 .important-event .event-card,.exam-important{box-shadow:inset 5px 0 #f4c46f,0 0 0 1px #f4c46f55,0 8px 22px #0003}
 .important-event .priority-label,.exam-important .priority-label{font-size:11px;padding:5px 9px;background:#d6a64a35;border:1px solid #f4c46f;color:#ffe0a6}
 #detail{white-space:pre-wrap;min-height:100px;resize:vertical}
+
+/* Definitieve, compatibele zichtbaarheid van kleur en prioriteit. */
+.event-card[style*="--item-color"],.exam-card[style*="--item-color"]{border:2px solid var(--item-color)!important;border-left:8px solid var(--item-color)!important;background:var(--surface-2)!important;box-shadow:0 0 0 2px var(--item-color),0 8px 22px #0005!important}
+.important-event .event-card,.exam-important{outline:2px solid #f4c46f!important;outline-offset:2px;box-shadow:inset 0 0 0 2px #f4c46f,0 0 0 2px #f4c46f55,0 8px 22px #0005!important}
+.important-event .priority-label,.exam-important .priority-label{display:inline-flex!important;background:#f4c46f!important;color:#172033!important;border:1px solid #ffe0a6!important;font-weight:850!important}
+.detail,.exam-material{white-space:pre-wrap!important}

@@ -1,20 +1,12 @@
-# MYWEEK — persoonlijke kleuren en prioriteiten
+# MYWEEK — definitieve update
 
-## Uploaden naar GitHub Pages
-Upload alle bestanden uit deze map rechtstreeks naar de hoofdmap van je repository en overschrijf de oude versies. Commit naar `main`.
+Upload ALLE 7 bestanden uit deze ZIP rechtstreeks naar de hoofdmap van je GitHub-repository `MyWeek` (niet de map zelf). Kies bij GitHub voor overschrijven/vervangen en commit naar `main`.
 
-## Nieuw
-- Bij het toevoegen én bewerken van een weekactiviteit kun je **Belangrijk** aan- of uitzetten.
-- Je kunt per weekactiviteit zelf een kleur kiezen met de kleurkiezer.
-- Hetzelfde kan per vak in de examenplanner: belangrijk maken en een eigen kleur kiezen.
-- De kleur verschijnt als subtiele gekleurde rand en achtergrondaccent op de kaart.
-- Geen automatische melding of vooraf ingestelde belangrijke taken.
+Deze versie doet expliciet het volgende:
+- Opstarten op Week, niet op Examenplanner.
+- Extra informatie ondersteunt meerdere regels en toont nieuwe regels onder elkaar.
+- Een gekozen activiteitkleur krijgt een duidelijke, dikke gekleurde rand en achtergrond.
+- Belangrijk krijgt een duidelijke gouden rand en label. Kleur en Belangrijk kunnen tegelijk aanstaan.
+- De cache is verhoogd naar v14 zodat de oude versie vervangen wordt.
 
-Bestaande week- en examengegevens blijven lokaal op dit toestel bewaard.
-
-
-## Wijzigingen in deze versie
-- De app opent standaard op Week.
-- Extra informatie bij activiteiten is een meerregelig tekstvak; nieuwe regels blijven zichtbaar.
-- Zelfgekozen kleuren vallen duidelijker op met een gekleurde rand en achtergrondaccent.
-- Belangrijke activiteiten en examenvakken hebben een opvallendere prioriteitsmarkering.
+Na upload: open de site in Chrome, vernieuw de pagina. Als de geïnstalleerde app nog oud blijft, sluit ze volledig en open de website in Chrome opnieuw. Wis geen browsergegevens: je planning wordt lokaal bewaard.

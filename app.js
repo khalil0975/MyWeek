@@ -43,7 +43,7 @@ function renderWeek(){
   const edit=document.createElement('button');edit.type='button';edit.className='icon-action';edit.title='Bewerken';edit.setAttribute('aria-label','Activiteit bewerken');edit.innerHTML='✎';edit.onclick=()=>openEdit(e.id);
   const del=document.createElement('button');del.type='button';del.className='icon-action delete-small';del.title='Verwijderen';del.setAttribute('aria-label','Activiteit verwijderen');del.innerHTML='⌫';del.onclick=()=>deleteEvent(e.id);
   actions.append(done,edit,del);top.append(main,actions);card.append(top);
-  if(e.detail){const detail=document.createElement('p');detail.className='detail';detail.textContent=e.detail;card.append(detail)}
+  if(e.detail){const detail=document.createElement('p');detail.className='detail';detail.textContent=e.detail;detail.style.whiteSpace='pre-wrap';card.append(detail)}
   row.append(t,card);$('events').append(row);
  });
 }
@@ -78,5 +78,6 @@ function deleteExam(id){if(!confirm('Wil je dit vak verwijderen?'))return;exams=
 $('exam-form').addEventListener('submit',ev=>{ev.preventDefault();const old=exams.find(x=>x.id===examEditingId);const item={id:examEditingId||`${Date.now()}-${Math.random()}`,date:iso(examSelected),subject:$('subject').value.trim(),material:$('material').value.trim(),important:$('exam-important').checked,color:$('exam-color').value,completed:old?.completed===true};exams=examEditingId?exams.map(x=>x.id===examEditingId?item:x):[...exams,item];saveExams();$('exam-dlg').close();renderExams()});
 $('exam-add').onclick=openExamNew;$('exam-close').onclick=()=>$('exam-dlg').close();$('exam-delete').onclick=()=>{if(examEditingId)deleteExam(examEditingId)};
 document.querySelectorAll('.nav-item').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x===btn));$('week-view').classList.toggle('hidden',btn.dataset.view!=='week-view');$('exam-view').classList.toggle('hidden',btn.dataset.view!=='exam-view');});
+document.querySelectorAll('.nav-item').forEach(btn=>{const active=btn.dataset.view==='week-view';btn.classList.toggle('active',active);});$('week-view').classList.remove('hidden');$('week-view').setAttribute('aria-hidden','false');$('exam-view').classList.add('hidden');$('exam-view').setAttribute('aria-hidden','true');
 fillTimes();setTime('start','09:00');setTime('end','10:00');updateMode();renderWeek();renderExams();
 })();
