@@ -19,7 +19,8 @@
 De planning wordt op dit toestel in de browser bewaard en synchroniseert niet automatisch met andere toestellen.
 
 
-## Nieuw in versie 8
-- Elke activiteit kan een eigen kleur krijgen (8 kleuren).
-- Activiteiten met een begin- en einduur krijgen automatisch een grotere kaart naarmate ze langer duren.
-- Bestaande activiteiten en opgeslagen planning blijven behouden.
+## Versie 9 – kleur en duur
+- Bij het toevoegen of bewerken van een activiteit kan een kleur worden gekozen.
+- Kies **Begin- en einduur** om de echte duur in te stellen.
+- De hoogte van de activiteit wordt proportioneel berekend uit begin- en einduur. Een blok van 08:20 tot 16:00 is daardoor veel hoger dan een blok van één uur.
+- Oude activiteiten blijven behouden; activiteiten zonder kleur worden blauw weergegeven.

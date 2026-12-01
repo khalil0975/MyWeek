@@ -50,13 +50,15 @@
       const start=event.start||event.time||'09:00'; time.textContent=event.mode==='range'&&event.end ? `${start}\n– ${event.end}` : start;
       const card=document.createElement('div'); card.className='event-card';
       card.dataset.color = event.color || 'blue';
+      // De gekozen begin- en eindtijd bepalen echt de hoogte van de kaart.
+      // 1 uur = ongeveer 88 px; elke extra minuut vergroot de kaart mee.
+      let durationMinutes = 60;
       if (event.mode === 'range' && event.end) {
-        const [sh, sm] = start.split(':').map(Number);
-        const [eh, em] = event.end.split(':').map(Number);
-        const duration = Math.max(0, (eh * 60 + em) - (sh * 60 + sm));
-        const extraHeight = Math.min(190, Math.max(0, (duration / 60) * 17));
-        card.style.setProperty('--duration-extra', `${extraHeight}px`);
+        const [startHour, startMinute] = start.split(':').map(Number);
+        const [endHour, endMinute] = event.end.split(':').map(Number);
+        durationMinutes = Math.max(30, (endHour * 60 + endMinute) - (startHour * 60 + startMinute));
       }
+      card.style.height = `${Math.max(84, 40 + (durationMinutes / 60) * 48)}px`;
       const top=document.createElement('div'); top.className='card-top';
       const textBlock=document.createElement('div'); textBlock.className='event-main';
       const title=document.createElement('strong'); title.className='event-title'; title.textContent=event.title;
