@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#090f1d">
   <meta name="description" content="MYWEEK weekplanner">
   <title>MYWEEK</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=16">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body>
   <main class="app">
@@ -16,23 +18,17 @@
       <div><div class="brand">MYWEEK<span>.</span></div><p>Jouw planning, helemaal op één plek.</p></div>
       <div class="avatar" aria-hidden="true">M</div>
     </header>
-
-    <section id="week-view" aria-hidden="false">
-      <section class="heading">
-        <div><h1>Mijn week</h1><p id="range" class="muted"></p></div>
-        <div class="week-controls"><button id="prev" aria-label="Vorige week">‹</button><button id="today">Vandaag</button><button id="next" aria-label="Volgende week">›</button></div>
-      </section>
-      <div id="days" class="days" aria-label="Dagen van de week"></div>
-      <section class="day-heading">
-        <div><h2 id="date-title"></h2><p id="count" class="muted"></p></div>
-        <button id="add" class="add" aria-label="Activiteit toevoegen">＋</button>
-      </section>
-      <section id="events" aria-live="polite"></section>
+    <section class="heading">
+      <div><h1>Mijn week</h1><p id="range" class="muted"></p></div>
+      <div class="week-controls"><button id="prev" aria-label="Vorige week">‹</button><button id="today">Vandaag</button><button id="next" aria-label="Volgende week">›</button></div>
     </section>
-
-    <nav class="bottom-nav" aria-label="Navigatie">
-      <span class="nav-item active"><span aria-hidden="true">▦</span><small>Week</small></span>
-    </nav>
+    <div id="days" class="days" aria-label="Dagen van de week"></div>
+    <section class="day-heading">
+      <div><h2 id="date-title"></h2><p id="count" class="muted"></p></div>
+      <button id="add" class="add" aria-label="Activiteit toevoegen">＋</button>
+    </section>
+    <section id="events" aria-live="polite"></section>
+    <nav class="bottom-nav" aria-label="Navigatie"><span class="active">▦<small>Week</small></span><span>☑<small>Taken</small></span><span>▤<small>School</small></span><span>⚙<small>Instellingen</small></span></nav>
   </main>
 
   <dialog id="dlg">
@@ -45,13 +41,11 @@
         <div id="end-time-wrap" class="time-grid hidden"><label>Eindigt om<select id="end-hour"></select></label><label class="time-colon" aria-hidden="true">:</label><label class="minute-label">Minuten<select id="end-minute"></select></label></div>
       </fieldset>
       <label>Categorie (zelf invullen)<input id="category" maxlength="35" placeholder="Bijv. School, sport, vrije tijd"></label>
-      <label>Extra informatie<textarea id="detail" rows="4" maxlength="1000" placeholder="Schrijf extra informatie... (je kunt op een nieuwe regel verdergaan)"></textarea></label>
-      <label class="importance-option"><input id="important" type="checkbox"><span><strong>Belangrijk</strong><small>Geef deze activiteit extra aandacht</small></span></label>
-      <label class="color-option">Kleur <small>Kies een kleur voor deze activiteit (optioneel)</small><input id="event-color" type="color" value="#4388f5"></label>
+      <label>Extra informatie<input id="detail" maxlength="120" placeholder="Optioneel"></label>
       <div class="form-actions"><button type="button" id="delete-current" class="delete hidden">Activiteit verwijderen</button><button type="submit" class="save">Activiteit opslaan</button></div>
       <p class="note">Je planning wordt op dit toestel bewaard.</p>
     </form>
   </dialog>
-  <script src="./app.js?v=16"></script>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>

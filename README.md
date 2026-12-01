@@ -1,15 +1,19 @@
-# MYWEEK – versie 16
+# MYWEEK
 
 ## Uploaden naar GitHub Pages
-1. Open je repository `MyWeek`.
-2. Upload de 7 bestanden uit deze ZIP rechtstreeks naar de hoofdmap.
-3. Overschrijf de bestaande bestanden en commit de wijzigingen.
-4. Open de website opnieuw in Chrome. Als de oude versie blijft staan, sluit de geïnstalleerde app volledig en open de website opnieuw.
+1. Open je GitHub-repository `MyWeek`.
+2. Verwijder of overschrijf de oude bestanden in de hoofdmap.
+3. Upload **alle 7 bestanden** uit deze map naar de hoofdmap (niet in een extra map).
+4. Commit de wijzigingen naar `main`.
+5. Wacht tot GitHub Pages klaar is en open de site opnieuw.
+6. Als je nog de oude versie ziet: sluit de geïnstalleerde app volledig en open de website in Chrome opnieuw.
 
-## Wat zit erin?
-- Alleen de categorie **Week**; de aparte Examenplanner is verwijderd uit de navigatie.
-- Je kunt activiteiten zelf belangrijk maken en een eigen kleur kiezen.
-- De gekozen kleur vult de volledige activiteit zichtbaar. Belangrijk krijgt daarnaast een gouden markering.
-- Extra informatie ondersteunt meerdere regels.
-- Eerdere examenplanner-items worden bij de eerste start overgezet naar de weekplanning, als die gegevens nog op dit toestel staan.
-- Activiteiten blijven lokaal op dit toestel bewaard.
+## Functies
+- Een uur of begin- en einduur kiezen met digitale uur- en minutenvelden.
+- Vrije categorieën zelf typen.
+- Een volledig lege planning bij de eerste start.
+- Elke activiteit afzonderlijk bewerken of verwijderen.
+- Activiteiten van eerdere dagen worden automatisch doorgestreept en blijven bewaard.
+- Planning lokaal bewaren op dit toestel.
+
+De planning wordt op dit toestel in de browser bewaard en synchroniseert niet automatisch met andere toestellen.
