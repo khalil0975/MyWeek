@@ -49,6 +49,14 @@
       const time=document.createElement('div'); time.className='time';
       const start=event.start||event.time||'09:00'; time.textContent=event.mode==='range'&&event.end ? `${start}\n– ${event.end}` : start;
       const card=document.createElement('div'); card.className='event-card';
+      card.dataset.color = event.color || 'blue';
+      if (event.mode === 'range' && event.end) {
+        const [sh, sm] = start.split(':').map(Number);
+        const [eh, em] = event.end.split(':').map(Number);
+        const duration = Math.max(0, (eh * 60 + em) - (sh * 60 + sm));
+        const extraHeight = Math.min(190, Math.max(0, (duration / 60) * 17));
+        card.style.setProperty('--duration-extra', `${extraHeight}px`);
+      }
       const top=document.createElement('div'); top.className='card-top';
       const textBlock=document.createElement('div'); textBlock.className='event-main';
       const title=document.createElement('strong'); title.className='event-title'; title.textContent=event.title;
@@ -72,12 +80,12 @@
   function openNew() {
     editingId=null; $('form').reset(); $('dialog-title').textContent='Nieuwe activiteit';
     document.querySelector('input[name="time-mode"][value="single"]').checked=true;
-    setTime('start','09:00'); setTime('end','10:00'); $('delete-current').classList.add('hidden'); updateTimeMode(); $('dlg').showModal();
+    setTime('start','09:00'); setTime('end','10:00'); $('color').value='blue'; $('delete-current').classList.add('hidden'); updateTimeMode(); $('dlg').showModal();
   }
   function openEdit(id) {
     const e=events.find(x=>x.id===id); if(!e) return;
     editingId=id; $('form').reset(); $('dialog-title').textContent='Activiteit bewerken';
-    $('title').value=e.title||''; $('category').value=e.category||''; $('detail').value=e.detail||'';
+    $('title').value=e.title||''; $('category').value=e.category||''; $('color').value=e.color||'blue'; $('detail').value=e.detail||'';
     document.querySelector(`input[name="time-mode"][value="${e.mode==='range'?'range':'single'}"]`).checked=true;
     setTime('start',e.start||e.time||'09:00'); setTime('end',e.end||'10:00'); $('delete-current').classList.remove('hidden'); updateTimeMode(); $('dlg').showModal();
   }
@@ -100,7 +108,7 @@
     const mode=currentMode(), start=timeValue('start'), end=mode==='range'?timeValue('end'):'';
     if(mode==='range' && end<=start) { alert('Het einduur moet later zijn dan het beginuur.'); return; }
     const previous=editingId?events.find(x=>x.id===editingId):null;
-    const item={id:editingId||`${Date.now()}-${Math.random().toString(16).slice(2)}`,date:iso(selected),title:$('title').value.trim(),mode,start,end,category:$('category').value.trim(),detail:$('detail').value.trim(),completed:previous?.completed===true};
+    const item={id:editingId||`${Date.now()}-${Math.random().toString(16).slice(2)}`,date:iso(selected),title:$('title').value.trim(),mode,start,end,category:$('category').value.trim(),color:$('color').value||'blue',detail:$('detail').value.trim(),completed:previous?.completed===true};
     if(editingId) events=events.map(x=>x.id===editingId?item:x); else events.push(item);
     save(); $('dlg').close(); render();
   });

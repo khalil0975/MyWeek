@@ -17,3 +17,9 @@
 - Planning lokaal bewaren op dit toestel.
 
 De planning wordt op dit toestel in de browser bewaard en synchroniseert niet automatisch met andere toestellen.
+
+
+## Nieuw in versie 8
+- Elke activiteit kan een eigen kleur krijgen (8 kleuren).
+- Activiteiten met een begin- en einduur krijgen automatisch een grotere kaart naarmate ze langer duren.
+- Bestaande activiteiten en opgeslagen planning blijven behouden.
