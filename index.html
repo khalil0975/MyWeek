@@ -8,7 +8,7 @@
   <title>MYWEEK</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=10">
 </head>
 <body>
   <main class="app">
@@ -17,7 +17,13 @@
       <div class="avatar" aria-hidden="true">M</div>
     </header>
 
-    <section id="week-view">
+    <aside class="exam-alert" aria-label="Belangrijke herinnering">
+      <div class="exam-alert-icon" aria-hidden="true">!</div>
+      <div class="exam-alert-copy"><strong>EXAMENS VOLGENDE WEEK</strong><span>Geef je leerplanning deze week extra aandacht.</span></div>
+      <span class="exam-alert-tag">BELANGRIJK</span>
+    </aside>
+
+    <section id="week-view" class="hidden">
       <section class="heading">
         <div><h1>Mijn week</h1><p id="range" class="muted"></p></div>
         <div class="week-controls"><button id="prev" aria-label="Vorige week">‹</button><button id="today">Vandaag</button><button id="next" aria-label="Volgende week">›</button></div>
@@ -30,7 +36,7 @@
       <section id="events" aria-live="polite"></section>
     </section>
 
-    <section id="exam-view" class="hidden">
+    <section id="exam-view">
       <section class="heading">
         <div><h1>Examenplanner</h1><p class="muted">Plan zelf wat je elke dag leert.</p></div>
       </section>
@@ -43,8 +49,8 @@
     </section>
 
     <nav class="bottom-nav" aria-label="Navigatie">
-      <button class="nav-item active" data-view="week-view"><span aria-hidden="true">▦</span><small>Week</small></button>
-      <button class="nav-item" data-view="exam-view"><span aria-hidden="true">▤</span><small>Examenplanner</small></button>
+      <button class="nav-item" data-view="week-view"><span aria-hidden="true">▦</span><small>Week</small></button>
+      <button class="nav-item active exam-nav" data-view="exam-view"><span aria-hidden="true">▤</span><small>Examenplanner</small></button>
     </nav>
   </main>
 
@@ -73,6 +79,6 @@
       <p class="note">Je examenplanning wordt op dit toestel bewaard.</p>
     </form>
   </dialog>
-  <script src="./app.js?v=8"></script>
+  <script src="./app.js?v=10"></script>
 </body>
 </html>

@@ -1,12 +1,13 @@
-# MYWEEK update
+# MYWEEK — clean update
 
 ## Uploaden naar GitHub Pages
-Upload en overschrijf deze 5 bestanden in de hoofdmap van je repository: `index.html`, `styles.css`, `app.js`, `manifest.webmanifest` en `icon.svg`. Commit de wijzigingen naar `main`.
+Upload en overschrijf deze 6 bestanden in de hoofdmap van je repository: `index.html`, `styles.css`, `app.js`, `manifest.webmanifest`, `icon.svg` en `sw.js`. Commit de wijzigingen naar `main`.
 
-## Wat is nieuw
-- Onderste navigatie bevat alleen Week en Examenplanner.
-- In Examenplanner kun je per dag zelf vakken en leerstof toevoegen, bewerken, verwijderen en afvinken.
-- Weekactiviteiten krijgen een hoogte op basis van de duur: langere activiteiten zijn duidelijk groter.
-- Bestaande weekactiviteiten blijven bewaard op dit toestel.
+## Wat is aangepast
+- Rustigere, modernere donkerblauwe interface met zachtere contrasten en afgeronde kaarten.
+- Minder opvallende examenherinnering en een eenvoudige onderste navigatie met Week en Examenplanner.
+- Subtiele overgangen, betere ruimteverdeling, duidelijkere typografie en grotere aanraakvlakken.
+- De examenplanner opent standaard; per dag kun je vakken en leerstof beheren.
+- Weekactiviteiten blijven in hoogte rekening houden met hun duur.
 
-Gegevens worden lokaal in de browser opgeslagen en synchroniseren niet automatisch met andere toestellen.
+Je bestaande weekactiviteiten blijven op dit toestel bewaard. De examenplanner bewaart zijn gegevens lokaal in de browser.
