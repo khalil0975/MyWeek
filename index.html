@@ -8,7 +8,7 @@
   <title>MYWEEK</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=10">
+  <link rel="stylesheet" href="./styles.css?v=11">
 </head>
 <body>
   <main class="app">
@@ -16,12 +16,6 @@
       <div><div class="brand">MYWEEK<span>.</span></div><p>Jouw planning, helemaal op één plek.</p></div>
       <div class="avatar" aria-hidden="true">M</div>
     </header>
-
-    <aside class="exam-alert" aria-label="Belangrijke herinnering">
-      <div class="exam-alert-icon" aria-hidden="true">!</div>
-      <div class="exam-alert-copy"><strong>EXAMENS VOLGENDE WEEK</strong><span>Geef je leerplanning deze week extra aandacht.</span></div>
-      <span class="exam-alert-tag">BELANGRIJK</span>
-    </aside>
 
     <section id="week-view" class="hidden">
       <section class="heading">
@@ -65,6 +59,7 @@
       </fieldset>
       <label>Categorie (zelf invullen)<input id="category" maxlength="35" placeholder="Bijv. School, sport, vrije tijd"></label>
       <label>Extra informatie<input id="detail" maxlength="120" placeholder="Optioneel"></label>
+      <label class="importance-option"><input id="important" type="checkbox"><span><strong>Belangrijk</strong><small>Geef deze activiteit extra aandacht</small></span></label>
       <div class="form-actions"><button type="button" id="delete-current" class="delete hidden">Activiteit verwijderen</button><button type="submit" class="save">Activiteit opslaan</button></div>
       <p class="note">Je planning wordt op dit toestel bewaard.</p>
     </form>
@@ -75,10 +70,11 @@
       <div class="dialog-head"><h2 id="exam-dialog-title">Vak toevoegen</h2><button type="button" id="exam-close" class="close" aria-label="Sluiten">×</button></div>
       <label>Vak<input id="subject" required maxlength="60" placeholder="Bijv. Wiskunde"></label>
       <label>Welke leerstof moet je leren?<textarea id="material" rows="5" maxlength="1000" placeholder="Bijv. Hoofdstuk 3, pagina 45–60, oefeningen..."></textarea></label>
+      <label class="importance-option"><input id="exam-important" type="checkbox"><span><strong>Belangrijk</strong><small>Geef dit vak extra aandacht</small></span></label>
       <div class="form-actions"><button type="button" id="exam-delete" class="delete hidden">Verwijderen</button><button type="submit" class="save">Opslaan</button></div>
       <p class="note">Je examenplanning wordt op dit toestel bewaard.</p>
     </form>
   </dialog>
-  <script src="./app.js?v=10"></script>
+  <script src="./app.js?v=11"></script>
 </body>
 </html>
