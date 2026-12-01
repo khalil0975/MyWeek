@@ -17,6 +17,7 @@ const saveEvents=()=>localStorage.setItem(EVENT_KEY,JSON.stringify(events));
 // Eenmalige migratie: bestaande examenplanner-items blijven zichtbaar in Week.
 try{if(!localStorage.getItem('myweek-exams-migrated-v15')){const old=JSON.parse(localStorage.getItem(EXAM_KEY)||'[]');if(Array.isArray(old)){old.forEach(x=>{if(!events.some(e=>e.id===x.id)){events.push({id:x.id||`exam-${Date.now()}-${Math.random()}`,date:x.date,title:x.subject||'Examenstudie',mode:'single',start:'09:00',end:'',category:'Examen',detail:x.material||'',important:!!x.important,color:x.color||'',completed:!!x.completed})}});saveEvents()}localStorage.setItem('myweek-exams-migrated-v15','1')}}catch(_){}
 const safeColor=v=>/^#[0-9a-fA-F]{6}$/.test(v||'')?v:'';
+function colorRgba(hex,alpha){const c=safeColor(hex);if(!c)return '';const n=parseInt(c.slice(1),16);return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${alpha})`;}
 function fillTimes(){
  ['start-hour','end-hour'].forEach(id=>{$(id).innerHTML=Array.from({length:24},(_,h)=>`<option value="${pad(h)}">${pad(h)}</option>`).join('')});
  ['start-minute','end-minute'].forEach(id=>{$(id).innerHTML=Array.from({length:60},(_,m)=>`<option value="${pad(m)}">${pad(m)}</option>`).join('')});
@@ -35,7 +36,7 @@ function renderWeek(){
  list.forEach(e=>{
   const row=document.createElement('article');row.className='event'+(e.completed?' completed-event':'')+(e.important?' important-event':'');
   const t=document.createElement('div');t.className='time';const start=e.start||e.time||'09:00';t.textContent=e.mode==='range'&&e.end?`${start}\n– ${e.end}`:start;
-  const card=document.createElement('div');card.className='event-card';card.style.setProperty('--duration-height',`${Math.max(76,Math.round(duration(e)*34+34))}px`);if(safeColor(e.color))card.style.setProperty('--item-color',safeColor(e.color));
+  const card=document.createElement('div');card.className='event-card';card.style.setProperty('--duration-height',`${Math.max(76,Math.round(duration(e)*34+34))}px`);if(safeColor(e.color)){const c=safeColor(e.color);card.style.setProperty('--item-color',c);card.style.background=`linear-gradient(135deg, ${colorRgba(c,.58)}, ${colorRgba(c,.38)})`;card.style.borderColor=colorRgba(c,.95);card.style.borderWidth='2px';}
   const top=document.createElement('div');top.className='card-top';const main=document.createElement('div');main.className='event-main';
   const title=document.createElement('strong');title.className='event-title';title.textContent=e.title;
   const cat=document.createElement('span');cat.className='category';cat.textContent=e.category||'Geen categorie';main.append(title,cat);if(e.important){const flag=document.createElement('span');flag.className='priority-label';flag.textContent='★ Belangrijk';main.append(flag)}
